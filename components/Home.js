@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, Pressable } from "react-native";
+import { View, Text, ScrollView, Pressable, Image } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
 import {
@@ -19,25 +19,25 @@ export default function Home({ onNavigate }) {
       <Text style={styles.subtitle}>Your personal planning space.</Text>
 
       {/* Welcome Section */}
-      <LinearGradient
-        colors={["#00A8E8", "#007EA7", "#1C1D23"]}
-        start={{ x: 1, y: 0 }}
-        end={{ x: 0, y: -1 }}
-        style={styles.home_section}
-      >
-        <Text style={styles.sectionTitle}>Welcome back!</Text>
-
-        <Text style={styles.description}>
-          Organize your plans, trips and everyday tasks in one place.
-        </Text>
-      </LinearGradient>
-
-      {/* Home Tiles */}
       <ScrollView
         style={styles.home_page}
         contentContainerStyle={styles.home_tiles}
         showsVerticalScrollIndicator={false}
       >
+        <LinearGradient
+          colors={["#80D4F4", "#56729ce1", "#c8cad4"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.home_section}
+        >
+          <Text style={styles.sectionTitle}>Welcome back!</Text>
+
+          <Text style={styles.description}>
+            Organize your plans, trips and everyday tasks in one place.
+          </Text>
+        </LinearGradient>
+
+        {/* Home Tiles */}
         {/* Plans */}
         <Pressable style={styles.tile} onPress={() => onNavigate("Plans")}>
           <LinearGradient
@@ -121,6 +121,15 @@ export default function Home({ onNavigate }) {
             View your schedule at a glance.
           </Text>
         </Pressable>
+
+        <Text style={styles.Cat_heading}>Emotional Support Cat</Text>
+        <Text style={styles.description}>
+          An Emotional Support Cat To Help You Get through Your Daily Tasks..
+        </Text>
+        <Image
+          source={require("../assets/Emo_support_cat.jpg")}
+          style={styles.EMO_CAT_IMG}
+        />
       </ScrollView>
     </View>
   );
